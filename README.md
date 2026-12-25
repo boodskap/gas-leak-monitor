@@ -8,12 +8,13 @@ A box for low on the kitchen wall that beeps when its sensor reacts to cooking g
 > - **It is not explosion-proof.** Its sensor is heated, and it has a battery and a charger. In a dangerous mix of gas and air, the unit itself could be what ignites it.
 > - **Never test it with real gas**, and that includes a lighter or a stove knob. That belongs in a laboratory that is equipped for it. There is a [harmless check of the electronics](#checking-it-without-gas) below.
 > - Have someone qualified check the design and the wiring before you use it.
+> - **Do not use print files from before 25 December 2026, 22:50 India time.** That battery pack had no holes for its cover's screws, and its latch was weak. You can tell the old set by its missing `pack_lock.stl`. Print all five parts from this version.
 
 | Closed | Battery pack tipped out |
 |---|---|
-| ![The closed monitor: raised vents over the sensor, a red test button and the letters LPG](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
+| ![The closed monitor: raised vents over the sensor, a red test button, the letters LPG, and the bar over the battery pack](docs/images/closed.png) | ![The bar turned aside and the battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 101 × 24 mm, and 33 mm at the vents. The charger's cable, which leaves the top, is not drawn.
+The case is 85 × 101 × 24 mm, and 33 mm at the vents. A turning bar holds the battery pack in. The charger's cable, which leaves the top, is not drawn.
 
 ## If it sounds, or if you smell gas
 
@@ -66,8 +67,8 @@ About **₹2,550** before delivery, if you have a spare phone charger and cable.
 | 2 Schottky diodes 1N5819 ([Robocraze](https://robocraze.com/products/1n5819-diode-pack-of-5), pack of 5) | 9 |
 | Resettable fuse, 750 mA hold current | 10 (est.) |
 | Resistors 1 kΩ and 10 kΩ, ¼ W, and a 100 nF ceramic capacitor | 10 (est.) |
-| M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
-| About 80 g of ASA or PETG filament | 95 (est.) |
+| M2.5 × 8 mm screws: 3 pan head, 4 countersunk. One M3 × 16 mm pan head for the bar | 35 (est.) |
+| About 85 g of ASA or PETG filament | 95 (est.) |
 | Wire, heat-shrink tube, foam, mounting and polyimide (Kapton) tape, small cable tie, epoxy | 170 (est.) |
 | USB phone charger with a BIS mark, 5 V and at least 1 A, and a USB-C cable with a straight plug | have one, or 250 (est.) |
 
@@ -82,8 +83,21 @@ ASA is the better choice for this one, because the sensor is always warm. PETG a
 |---|---|
 | `case.stl`, `lid.stl` | 1 each |
 | `pack_shell.stl`, `pack_cover.stl` | 1 each |
+| `pack_lock.stl`, the turning bar, 60 % infill | 1 |
 
-[`gas_leak_monitor_plate.3mf`](hardware/gas_leak_monitor_plate.3mf) holds all four together, set to PETG, and [`gas_leak_monitor.step`](hardware/gas_leak_monitor.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors.
+[`gas_leak_monitor_plate.3mf`](hardware/gas_leak_monitor_plate.3mf) holds all five together, set to PETG, and [`gas_leak_monitor.step`](hardware/gas_leak_monitor.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors.
+
+### Strength
+
+Simulated in PETG at 40 °C, with a target factor of 2:
+
+| Load | Weakest part | Factor |
+|---|---|---|
+| 2 kg pull at the pack, bar closed | case / bar | 2.9 / 4.2 |
+| 2 kg pull at the pack's latch, bar open | case | 3.2 |
+| 2 kg pull at the pack's tabs, bar open | case | 2.2 |
+
+These are computer estimates of one part at a time, not a test. They leave out the screws, the wall, falls, wear and hotter places. A poor print can break at these loads.
 
 ## Wiring
 
@@ -163,8 +177,8 @@ Do not skip it: a unit that fails any step must not be used.
 4. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack through its own USB-C socket until its light shows that it is full.
 5. Solder wires to the gas sensor's pins and insulate each one. Lead them through the collar and out under the chamber's wall, and stand the sensor in the collar with its metal net up. If it is loose, put a turn of polyimide tape round its base. The lid's vents keep it from falling out.
 6. Check once more that the [D0 pin is cut](#first-cut-the-d0-pin) and that the meter showed it. Stick in the step-up board, the buzzer under its slots, and the radio with its USB socket toward the cable slot. Keep the antenna flat along the outer wall, away from the battery and outside the sensor's chamber.
-7. Plug the cable into the XIAO, lay it into the slot, and put a cable tie round it just inside the wall, so that it cannot be pulled out. Fit the button into the lid and screw the lid on.
-8. Put the pack's two tabs into the slots, and press the other end down until it clicks.
+7. Plug the cable into the XIAO, lay it into the slot, and put a cable tie round it just inside the wall, so that it cannot be pulled out. Fit the button into the lid and screw the lid on. Screw the bar onto the lid with the M3 screw, just tight enough that it still turns by hand but not by itself.
+8. Turn the bar to the right, under the word TEST. Put the pack's two tabs into the slots, and press the other end down until it clicks. **Turn the bar back over the pack.** Pull at the pack with about 2 kg: nothing may crack or come loose.
 
 ### Teaching it clean air
 
@@ -182,7 +196,7 @@ LPG is heavier than air and collects near the floor. Makers of bought LPG alarms
 
 - Keep it at least 1.5 m from the cylinder. **Never put it in the cupboard with the cylinder**, where gas would be thickest: it is not explosion-proof.
 - Not behind a door or a curtain, next to a fan, or where the floor is washed with much water. Splashes spoil the sensor.
-- Hang it upright, with the vents above the battery pack, so that the sensor's heat rises away from the battery. Two screws go through the back, behind the pack.
+- Hang it upright, with the vents above the battery pack, so that the sensor's heat rises away from the battery. Two screws of up to 4 mm go through the back, behind the pack. Their heads must be no higher than 3 mm.
 - At this height, children and pets can reach the button, the pack and the cable. Fix the cable to the wall.
 
 ## Setting it up
@@ -245,7 +259,7 @@ MQ-6 sensors differ a lot from each other. The data sheet only promises that the
 
 The sensor's heater takes up to 0.95 W all the time, so this is not a product for battery alone. In a power cut the pack should last **about four hours** by calculation: about 330 mA from about 1500 usable mAh, less for an ageing cell. This is not measured. When the pack is empty, **the unit goes silent**. It chirps for a while before that.
 
-The XIAO recharges the pack with about 100 mA and gives up after 10 hours, which may not fill an empty one. After a long power cut, charge the pack through its own USB-C socket. It can stay in the case for that. To take it out, press the button at the pack's end toward the pack, and lift that end. To put it back, tabs in first, then press the other end down until it clicks. Without the pack, the monitor **dies silently when the power goes**, and it cannot tell that the pack is missing.
+The XIAO recharges the pack with about 100 mA and gives up after 10 hours, which may not fill an empty one. After a long power cut, charge the pack through its own USB-C socket. It can stay in the case for that. To take it out, turn the bar to the right, press the catch at the pack's end toward the pack, and lift that end. To put it back, tabs in first, then press the other end down until it clicks, and turn the bar over it again. Without the pack, the monitor **dies silently when the power goes**, and it cannot tell that the pack is missing.
 
 > [!WARNING]
 > - Charge the pack where you can see it, on a hard surface, at room temperature, and never beside a gas cylinder. Its charger board gets warm, so keep the slots open.

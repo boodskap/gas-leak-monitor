@@ -14,6 +14,7 @@
   "charger": "pcb",
   "cell": "lipo",
   "button": "red",
+  "lock": "teal",
   "plug": "grey"
  },
  "cutaway": {
@@ -100,6 +101,10 @@
    "pack": [
     "Battery pack",
     "takes over in a power cut"
+   ],
+   "lock": [
+    "Turning bar",
+    "holds the pack in"
    ],
    "cable": [
     "USB charger cable",

@@ -14,11 +14,22 @@
   "charger": "pcb",
   "cell": "lipo",
   "button": "red",
+  "lock": "teal",
   "plug": "grey"
  },
  "exploded": {
+  "shift": {
+   "lock": [
+    -32,
+    0,
+    0
+   ]
+  },
   "rows": [
-   "button",
+   [
+    "button",
+    "lock"
+   ],
    "lid",
    [
     "sensor",
@@ -74,6 +85,10 @@
    "cover": [
     "Pack cover",
     "printed"
+   ],
+   "lock": [
+    "Turning bar",
+    "printed, holds the pack"
    ],
    "case": [
     "Case",
