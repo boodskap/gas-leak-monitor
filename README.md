@@ -8,7 +8,7 @@ A box for low on the kitchen wall that beeps when its sensor reacts to cooking g
 > - **It is not explosion-proof.** Its sensor is heated, and it has a battery and a charger. In a dangerous mix of gas and air, the unit itself could be what ignites it.
 > - **Never test it with real gas**, and that includes a lighter or a stove knob. That belongs in a laboratory that is equipped for it. There is a [harmless check of the electronics](#checking-it-without-gas) below.
 > - Have someone qualified check the design and the wiring before you use it.
-> - **Do not use print files from before 25 December 2026, 23:35 India time.** Their battery pack or their wall screws were too weak, and the circuit board does not fit. The case of this version is 111 mm long, the older ones 101 mm. Print all five parts from this version, and do not mix them with older ones.
+> - **Do not use print files from before 25 December 2026, 23:30 India time.** Their battery pack or their wall screws were too weak, and the circuit board does not fit. The case of this version is 111 mm long, the older ones 101 mm. Print all five parts from this version, and do not mix them with older ones.
 
 | Closed | Battery pack tipped out |
 |---|---|
