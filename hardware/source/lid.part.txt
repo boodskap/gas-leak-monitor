@@ -14,30 +14,30 @@ part "Lid" {
   soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
   screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
   // Raised, vented hood over the gas sensor, which is taller than the case
-  sketch hood_plan on plate.top { hood = rect(26 mm, 26 mm, center: [-24.5 mm, 76 mm], corner: 3 mm) }
+  sketch hood_plan on plate.top { hood = rect(26 mm, 26 mm, center: [-24.5 mm, 86 mm], corner: 3 mm) }
   hood = extrude(hood_plan, 9 mm)
   hood_edge = chamfer(edges(hood.top, hood.sides), 0.6 mm)
-  sketch hollow_plan on xy(31 mm) { hollow = rect(22.8 mm, 22.8 mm, center: [-24.5 mm, 76 mm], corner: 1.6 mm) }
+  sketch hollow_plan on xy(31 mm) { hollow = rect(22.8 mm, 22.8 mm, center: [-24.5 mm, 86 mm], corner: 1.6 mm) }
   hollow = cut(hollow_plan, depth: 10 mm)
-  sketch roof_vents_plan on hood.top { slots = repeat(rect(2 mm, 22.8 mm), at: [[-32.5 mm, 76 mm], [-28.5 mm, 76 mm], [-24.5 mm, 76 mm], [-20.5 mm, 76 mm], [-16.5 mm, 76 mm]]) }
+  sketch roof_vents_plan on hood.top { slots = repeat(rect(2 mm, 22.8 mm), at: [[-32.5 mm, 86 mm], [-28.5 mm, 86 mm], [-24.5 mm, 86 mm], [-20.5 mm, 86 mm], [-16.5 mm, 86 mm]]) }
   roof_vents = cut(roof_vents_plan, depth: 2 mm)
-  sketch side_vents_plan on xz(-62 mm) { slots = repeat(rect(2 mm, 4.4 mm, corner: 0.9 mm), at: [[-32.5 mm, 27.6 mm], [-28.5 mm, 27.6 mm], [-24.5 mm, 27.6 mm], [-20.5 mm, 27.6 mm], [-16.5 mm, 27.6 mm]]) }
+  sketch side_vents_plan on xz(-72 mm) { slots = repeat(rect(2 mm, 4.4 mm, corner: 0.9 mm), at: [[-32.5 mm, 27.6 mm], [-28.5 mm, 27.6 mm], [-24.5 mm, 27.6 mm], [-20.5 mm, 27.6 mm], [-16.5 mm, 27.6 mm]]) }
   side_vents = cut(side_vents_plan, depth: 28 mm)
-  sketch end_vents_plan on yz(-10.5 mm) { slots = repeat(rect(2 mm, 4.4 mm, corner: 0.9 mm), at: [[68 mm, 27.6 mm], [72 mm, 27.6 mm], [76 mm, 27.6 mm], [80 mm, 27.6 mm], [84 mm, 27.6 mm]]) }
+  sketch end_vents_plan on yz(-10.5 mm) { slots = repeat(rect(2 mm, 4.4 mm, corner: 0.9 mm), at: [[78 mm, 27.6 mm], [82 mm, 27.6 mm], [86 mm, 27.6 mm], [90 mm, 27.6 mm], [94 mm, 27.6 mm]]) }
   end_vents = cut(end_vents_plan, depth: 28 mm)
   // Slots that let the buzzer be heard
-  sketch sound_plan on plate.top { slots = repeat(rect(2 mm, 9 mm, corner: 0.9 mm), at: [[-28.5 mm, 51.5 mm], [-22.5 mm, 51.5 mm], [-16.5 mm, 51.5 mm], [-10.5 mm, 51.5 mm], [-4.5 mm, 51.5 mm]]) }
+  sketch sound_plan on plate.top { slots = repeat(rect(2 mm, 9 mm, corner: 0.9 mm), at: [[-19.5 mm, 59.4 mm], [-15.5 mm, 59.4 mm], [-11.5 mm, 59.4 mm], [-7.5 mm, 59.4 mm], [-3.5 mm, 59.4 mm]]) }
   sound_slots = cut(sound_plan)
   // Hole for the test button, and its name
-  button_hole = hole(plate.top, at: [[4.7 mm, 58.5 mm]], d: 7.2 mm)
+  button_hole = hole(plate.top, at: [[-4.5 mm, 100.5 mm]], d: 7.2 mm)
   // The screw of the pack's turning bar goes through here into the case
-  lock_hole = hole(plate.top, at: [[4.9 mm, 45.8 mm]], d: 3.3 mm)
+  lock_hole = hole(plate.top, at: [[-11.5 mm, 45.8 mm]], d: 3.3 mm)
   sketch words_plan on plate.top {
-    test = text("TEST", height: 5 mm, at: [12 mm, 56 mm], align: left)
-    gas = text("LPG", height: 12 mm, at: [-3 mm, 71 mm], align: left)
+    test = text("TEST", height: 5 mm, at: [3 mm, 98 mm], align: left)
+    gas = text("LPG", height: 12 mm, at: [-3 mm, 77 mm], align: left)
   }
   words = cut(words_plan, depth: 0.6 mm)
-  frame button_seat = place(origin: [4.7 mm, 58.5 mm, 23.6 mm], z: [0, 0, 1])
+  frame button_seat = place(origin: [-4.5 mm, 100.5 mm, 23.6 mm], z: [0, 0, 1])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(plate.bottom, at: [0, 50 mm])
 }

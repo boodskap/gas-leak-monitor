@@ -8,13 +8,13 @@ A box for low on the kitchen wall that beeps when its sensor reacts to cooking g
 > - **It is not explosion-proof.** Its sensor is heated, and it has a battery and a charger. In a dangerous mix of gas and air, the unit itself could be what ignites it.
 > - **Never test it with real gas**, and that includes a lighter or a stove knob. That belongs in a laboratory that is equipped for it. There is a [harmless check of the electronics](#checking-it-without-gas) below.
 > - Have someone qualified check the design and the wiring before you use it.
-> - **Do not use print files from before 25 December 2026, 22:50 India time.** That battery pack had no holes for its cover's screws, and its latch was weak. You can tell the old set by its missing `pack_lock.stl`. Print all five parts from this version.
+> - **Do not use print files from before 25 December 2026, 23:35 India time.** Their battery pack or their wall screws were too weak, and the circuit board does not fit. The case of this version is 111 mm long, the older ones 101 mm. Print all five parts from this version, and do not mix them with older ones.
 
 | Closed | Battery pack tipped out |
 |---|---|
 | ![The closed monitor: raised vents over the sensor, a red test button, the letters LPG, and the bar over the battery pack](docs/images/closed.png) | ![The bar turned aside and the battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 85 × 101 × 24 mm, and 33 mm at the vents. A turning bar holds the battery pack in. The charger's cable, which leaves the top, is not drawn.
+The case is 85 × 111 × 24 mm, and 33 mm at the vents. A turning bar holds the battery pack in. The charger's cable, which leaves the top, is not drawn.
 
 ## If it sounds, or if you smell gas
 
@@ -52,7 +52,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,550** before delivery, if you have a spare phone charger and cable. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,570** before delivery, if you have a spare phone charger and cable. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -68,7 +68,8 @@ About **₹2,550** before delivery, if you have a spare phone charger and cable.
 | Resettable fuse, 750 mA hold current | 10 (est.) |
 | Resistors 1 kΩ and 10 kΩ, ¼ W, and a 100 nF ceramic capacitor | 10 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk. One M3 × 16 mm pan head for the bar | 35 (est.) |
-| About 85 g of ASA or PETG filament | 95 (est.) |
+| For the wall: 2 pan head screws of 4 mm, 2 countersunk screws of 3.5 mm, and plugs | 20 (est.) |
+| About 90 g of ASA or PETG filament | 95 (est.) |
 | Wire, heat-shrink tube, foam, mounting and polyimide (Kapton) tape, small cable tie, epoxy | 170 (est.) |
 | USB phone charger with a BIS mark, 5 V and at least 1 A, and a USB-C cable with a straight plug | have one, or 250 (est.) |
 
@@ -85,7 +86,7 @@ ASA is the better choice for this one, because the sensor is always warm. PETG a
 | `pack_shell.stl`, `pack_cover.stl` | 1 each |
 | `pack_lock.stl`, the turning bar, 60 % infill | 1 |
 
-[`gas_leak_monitor_plate.3mf`](hardware/gas_leak_monitor_plate.3mf) holds all five together, set to PETG, and [`gas_leak_monitor.step`](hardware/gas_leak_monitor.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors.
+[`gas_leak_monitor_plate.3mf`](hardware/gas_leak_monitor_plate.3mf) holds all five together, set to PETG, and [`gas_leak_monitor.step`](hardware/gas_leak_monitor.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors. **Print one pack first and try its latch in the case**, before you print more than one set.
 
 ### Strength
 
@@ -93,9 +94,10 @@ Simulated in PETG at 40 °C, with a target factor of 2:
 
 | Load | Weakest part | Factor |
 |---|---|---|
-| 2 kg pull at the pack, bar closed | case / bar | 2.9 / 4.2 |
+| 2 kg pull at the pack, bar closed | case / bar | 2.6 / 4.2 |
+| 2 kg pull at the lid | lid | 8.3 |
 | 2 kg pull at the pack's latch, bar open | case | 3.2 |
-| 2 kg pull at the pack's tabs, bar open | case | 2.2 |
+| 2 kg pull at the pack's tabs, bar open | case | 2.1 |
 
 These are computer estimates of one part at a time, not a test. They leave out the screws, the wall, falls, wear and hotter places. A poor print can break at these loads.
 
@@ -136,6 +138,50 @@ The two diodes pass on whichever voltage is higher. So the charger feeds the hea
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. Hand wiring stays the other way to build it.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**What stays outside the board:** the gas sensor, the test button, the battery pack, and the MT3608 step-up board, which stays a bought one. No buzzer board is needed.
+
+**What is different:** with this board, you do **not** cut the D0 pin, because the board does not join D0 to the radio board. Never plug the radio board straight onto the XIAO when you use it here: that brings the fault back. The board also has a transistor that keeps a battery with swapped wires away from the XIAO, and its own buzzer with a transistor to drive it.
+
+### Ordering it
+
+Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, a STEP model, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files for the board maker, the parts list, the placement list, the [schematic](hardware/pcb/fabrication/gas_leak_monitor_schematic.pdf) and the [assembly drawing](hardware/pcb/fabrication/gas_leak_monitor_assembly_drawing.pdf). Order 2 layers, 1.6 mm thick, with a lead-free finish. The board maker can fit the small flat parts. Shop part numbers are left empty, so fill them in, and compare each part's direction with the maker's preview.
+
+These sizes are not confirmed. Check them before you order:
+
+- the height of the radio board's sockets (8.5 mm assumed) and the thickness of both boards (1.2 mm)
+- the buzzer's pins (7.6 mm apart) and the pin order of your SS8550 transistor (1 base, 2 emitter, 3 collector expected)
+
+### Which plug is which
+
+| On the board | Plug | Goes to |
+|---|---|---|
+| BATTERY | JST PH, 2 pins | The contacts in the case's tower, plus to + |
+| SENSOR | JST XH, 4 pins | H and H to the sensor's two H pins, A to both A pins, B to both B pins |
+| BUTTON | JST XH, 2 pins | Test button, either way round |
+| BOOST 5.0V | 4 holes for wires | Step-up board: I+ to VIN+, I− to VIN−, O− to VOUT−, O+ to VOUT+ |
+
+### Assembling it
+
+1. Solder the small parts, or have the board maker do it. Then solder the buzzer with its plus at the + sign, and the sockets. The fuse F1 is missing in the pictures, but it must be fitted.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with these wires through the two inner holes. Check that they touch neither each other nor another pad, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its own button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Solder the four wires to the step-up board. Leave the sensor and the battery unplugged.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Power it from USB only, and turn the step-up board's screw until O+ and O− show **5.0 V**. Only then may the sensor be plugged in. Load the program, and do the [check without gas](#checking-it-without-gas) with its resistors between A and B of the SENSOR plug.
+7. Pull out the USB cable, check the battery's polarity with a meter, and plug it in.
+8. Screw the board onto the case's three posts with **M2 × 5 mm** screws. Longer ones come through the back.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -152,13 +198,13 @@ It beeps once when it starts. If it beeps all the time instead, your buzzer boar
 
 ## Checking it without gas
 
-Do this on the table, **before** you connect the gas sensor. Two resistors take its place, so there is no gas and nothing hot. It tests the electronics, the program and the radio. It does **not** show that the sensor notices gas.
+Do this on the table, **before** you connect the gas sensor. On the circuit board, 3V3 and D0 are A and B of the SENSOR plug. Two resistors take its place, so there is no gas and nothing hot. It tests the electronics, the program and the radio. It does **not** show that the sensor notices gas.
 
 Do not skip it: a unit that fails any step must not be used.
 
 1. Power the step-up board and turn its small screw until a meter shows 5.0 V between VOUT+ and VOUT−. It can take many turns. More than 5.1 V can damage the sensor.
 2. Put a 47 kΩ resistor between 3V3 and D0. It stands for clean air. Plug in the charger and wait 15 minutes. It chirps now and then, because it does not know clean air yet.
-3. Hold the button for 10 seconds until you hear two short beeps. Now it takes the 47 kΩ for clean air. **If you hear one long beep and it chirps every minute, stop:** the [D0 pin](#first-cut-the-d0-pin) is probably not cut.
+3. Hold the button for 10 seconds until you hear two short beeps. Now it takes the 47 kΩ for clean air. **If you hear one long beep and it chirps every minute, stop:** the [D0 pin](#first-cut-the-d0-pin) is probably not cut. On the circuit board, look for a wrong or badly soldered part near the XIAO instead.
 4. Put a 10 kΩ resistor beside the 47 kΩ one. After about five seconds the alarm sounds, and the receiver shows `gas_leak`.
 5. Press the button briefly. It is quiet, with a chirp every ten seconds. Take the 10 kΩ away, and the alarm is over after a minute.
 6. Take the 47 kΩ away too. After half a minute the receiver shows `sensor_fault`, and it chirps every minute.
@@ -166,19 +212,21 @@ Do not skip it: a unit that fails any step must not be used.
 
 ## Putting it together
 
-![Inside of the case: the gas sensor in its own chamber at the upper left, the step-up board beside it, buzzer and radio below, cable slot at the upper right](docs/images/inside.png)
+![Inside of the case: the gas sensor in its own chamber at the upper left, the step-up board at the upper right, the cable slot in the middle of the top wall, buzzer and radio below, and a wall screw hole in each upper corner](docs/images/inside.png)
 
 > [!WARNING]
 > **Keep silicone away from the sensor:** no silicone glue, sealant or spray, now or later in the same room. Winsen says of its sensors of this kind that silicone vapour makes them insensitive for good. Such damage gives no smell or sign, and this unit notices it only when it is severe.
 
-1. Let the printed parts air for a few days.
+The picture shows the hand-wired version. The circuit board takes the place of the buzzer board and the radio, and the step-up board stays where it is.
+
+1. Let the printed parts air for a few days. Then hold the empty case where it will hang, mark all four screw holes on the wall, and drill them. That is easier now than with the electronics inside. See [where to put it](#where-to-put-it).
 2. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 4. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack through its own USB-C socket until its light shows that it is full.
 5. Solder wires to the gas sensor's pins and insulate each one. Lead them through the collar and out under the chamber's wall, and stand the sensor in the collar with its metal net up. If it is loose, put a turn of polyimide tape round its base. The lid's vents keep it from falling out.
-6. Check once more that the [D0 pin is cut](#first-cut-the-d0-pin) and that the meter showed it. Stick in the step-up board, the buzzer under its slots, and the radio with its USB socket toward the cable slot. Keep the antenna flat along the outer wall, away from the battery and outside the sensor's chamber.
+6. With hand wiring, check once more that the [D0 pin is cut](#first-cut-the-d0-pin) and that the meter showed it. Stick in the step-up board, the buzzer under its slots, and the radio with its USB socket toward the cable slot. With the circuit board, stick in only the step-up board and screw the circuit board onto its posts. Keep the antenna flat along the outer wall, away from the battery and outside the sensor's chamber.
 7. Plug the cable into the XIAO, lay it into the slot, and put a cable tie round it just inside the wall, so that it cannot be pulled out. Fit the button into the lid and screw the lid on. Screw the bar onto the lid with the M3 screw, just tight enough that it still turns by hand but not by itself.
-8. Turn the bar to the right, under the word TEST. Put the pack's two tabs into the slots, and press the other end down until it clicks. **Turn the bar back over the pack.** Pull at the pack with about 2 kg: nothing may crack or come loose.
+8. Turn the bar to the right, off the pack. Put the pack's two tabs into the slots, and press the other end down until it clicks. **Turn the bar back over the pack.** Pull at the pack with about 2 kg: nothing may crack or come loose.
 
 ### Teaching it clean air
 
@@ -186,7 +234,7 @@ A new sensor has to stay hot for **at least 48 hours** before its readings settl
 
 1. Leave it plugged in for that time, in the room where it will hang.
 2. Air the room well for half an hour. Make sure that there is no gas, no cooking, and nothing with alcohol about. If it learns in air that has gas in it, it will miss leaks later.
-3. Hold the button for 10 seconds. Two short beeps mean that it has learnt. One long beep means that the reading was not steady for the last ten minutes, or not believable: air again and try later. If it also chirps every minute, check the [D0 pin](#first-cut-the-d0-pin). A sensor with less than 13 kΩ in clean air is refused too, because the program cannot tell it from a pin that was not cut. Use another sensor then.
+3. Hold the button for 10 seconds. Two short beeps mean that it has learnt. One long beep means that the reading was not steady for the last ten minutes, or not believable: air again and try later. If it also chirps every minute, check the [D0 pin](#first-cut-the-d0-pin) of a hand-wired unit. A sensor with less than 13 kΩ in clean air is refused too, because the program cannot tell it from a pin that was not cut. Use another sensor then.
 
 Teach it again every few months, and after you change the sensor.
 
@@ -196,7 +244,7 @@ LPG is heavier than air and collects near the floor. Makers of bought LPG alarms
 
 - Keep it at least 1.5 m from the cylinder. **Never put it in the cupboard with the cylinder**, where gas would be thickest: it is not explosion-proof.
 - Not behind a door or a curtain, next to a fan, or where the floor is washed with much water. Splashes spoil the sensor.
-- Hang it upright, with the vents above the battery pack, so that the sensor's heat rises away from the battery. Two screws of up to 4 mm go through the back, behind the pack. Their heads must be no higher than 3 mm.
+- Hang it upright, with the vents above the battery pack, so that the sensor's heat rises away from the battery. **Use all four screws:** two pan head screws of 4 mm behind the pack, with heads no higher than 3 mm, and two countersunk ones of 3.5 mm in the upper corners. The upper two are under the lid, so take the lid off for them, unplug the charger and take the pack out first, and use a slim screwdriver beside the gas sensor.
 - At this height, children and pets can reach the button, the pack and the cable. Fix the cable to the wall.
 
 ## Setting it up
@@ -285,7 +333,7 @@ It is meant as a starting point that a company can take further. A gas alarm is 
 - **Change the sensor.** A factory-calibrated module is the biggest step. Figaro's LPM2610, for example, is sold as pre-calibrated and temperature-compensated for home LPG alarms. It needs its own few lines in `gas_watch.h`. A filter against alcohol, and a second sensor to check the first, would help too.
 - **Make failure visible:** measure the heater's current, check that the battery is there and healthy, add a light that shows that it works, and count the sensor's life down to a fixed end.
 - **Make it louder,** at least as loud as the standard for gas alarms asks, and able to switch a gas valve off.
-- **Electronics and case:** one circuit board, a charger made for standby use, encryption on the home link, and a flame-retardant plastic such as UL 94 V-0. Have an expert judge whether it can ignite gas.
+- **Electronics and case:** one board with its own certified radio module and the 5 V supply on it, a charger made for standby use, encryption on the home link, and a flame-retardant plastic such as UL 94 V-0. Have an expert judge whether it can ignite gas.
 - **Look into:** EN 50194-1 (electrical apparatus for detecting combustible gases in homes) and UL 1484 for home gas alarms. For India, ask BIS and a test laboratory which standard applies now: IS 13432 is about LPG leak detectors, but its part on electronic ones appears to be withdrawn. Also WPC equipment type approval for the radio, BIS registration for the cell (IS 16046 Part 2) and the charger, UN 38.3 for shipping the cells, and the rules for battery and electronic waste. Rules change, so ask for the current list.
 
 ## In this repository
@@ -295,6 +343,7 @@ It is meant as a starting point that a company can take further. A gas alarm is 
 | [`firmware/gas_leak_monitor`](firmware/gas_leak_monitor) | The program. `gas_leak_monitor.ino`, `gas_watch.h` and `converter.h` are about gas. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware/pcb`](hardware/pcb) | Circuit board: KiCad 9 project, files for the board maker, parts list, schematic |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

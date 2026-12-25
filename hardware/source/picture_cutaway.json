@@ -64,13 +64,13 @@
     "name": "cable",
     "cylinder": [
      1.9,
-     38
+     46
     ],
     "axis": "z",
     "at": [
-     24.4,
-     -19.6,
-     112
+     4.2,
+     -14,
+     118
     ],
     "look": "dark"
    }
@@ -78,7 +78,8 @@
   "labels": {
    "sensor": [
     "Gas sensor",
-    "heated, in its own chamber"
+    "heated, in its own chamber",
+    "l"
    ],
    "lid": [
     "Vented lid",
@@ -116,7 +117,8 @@
    ],
    "case": [
     "Case",
-    "15 to 30 cm above the floor"
+    "15 to 30 cm above the floor",
+    "r"
    ]
   }
  }

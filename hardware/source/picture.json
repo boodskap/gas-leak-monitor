@@ -64,11 +64,13 @@
    ],
    "radio": [
     "XIAO nRF52840 + LoRa",
-    "Wio-SX1262, 865 MHz"
+    "Wio-SX1262, 865 MHz",
+    "r"
    ],
    "buzzer": [
     "Buzzer board",
-    "active, 3.3 to 5 V"
+    "active, 3.3 to 5 V",
+    "l"
    ],
    "pack": [
     "Battery pack shell",
@@ -80,7 +82,8 @@
    ],
    "cell": [
     "LiPo cell 103450",
-    "1800 mAh, protected"
+    "1800 mAh, protected",
+    "r"
    ],
    "cover": [
     "Pack cover",

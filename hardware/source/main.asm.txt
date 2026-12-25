@@ -24,20 +24,20 @@ assembly "Gas leak monitor" {
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
   // The two radio boards lie on their side, with the USB socket toward the cable
-  frame radio_at = place(origin: [21.4 mm, 55.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame radio_at = place(origin: [4.8 mm, 57.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, -1, 0])
   joint radio_in = fixed(radio_at, radio.foot)
   // The buzzer board lies under the slots in the lid
-  frame buzzer_at = place(origin: [-16.5 mm, 51.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame buzzer_at = place(origin: [-22.9 mm, 59.4 mm, 4.7 mm], z: [0, 0, 1], x: [0, -1, 0])
   joint buzzer_in = fixed(buzzer_at, buzzer.foot)
   // The charger's cable comes in at the top wall and plugs into the radio board
-  frame plug_at = place(origin: [24.4 mm, 66.5 mm, 11.1 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame plug_at = place(origin: [4.2 mm, 69.2 mm, 11.4 mm], z: [1, 0, 0], x: [0, -1, 0])
   joint plug_in = fixed(plug_at, plug.foot, same_way: true)
   // The hot sensor stands in its own vented chamber
   joint sensor_in = fixed(case.sensor_seat, sensor.foot)
-  frame boost_at = place(origin: [-0.9 mm, 78.4 mm, 2.2 mm], z: [0, 0, 1])
+  frame boost_at = place(origin: [23 mm, 88.6 mm, 2.2 mm], z: [0, 0, 1])
   joint boost_in = fixed(boost_at, boost.foot)
   // The bar turns to the right, away from the button and the sound slots
-  frame lock_at = place(origin: [4.9 mm, 45.8 mm, 23.6 mm], z: [0, 0, 1], x: [cos(turn), sin(turn), 0])
+  frame lock_at = place(origin: [-11.5 mm, 45.8 mm, 23.6 mm], z: [0, 0, 1], x: [cos(turn), sin(turn), 0])
   joint lock_on = fixed(lock_at, lock.seat, same_way: true)
   joint button_in = fixed(lid.button_seat, button.seat)
 }
