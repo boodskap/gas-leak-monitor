@@ -9,7 +9,9 @@
 #include "gas_watch.h"
 #include "sensor_node.h"
 
-constexpr uint8_t PIN_GAS = D0;     // between the gas sensor and LOAD_OHMS
+// Between the gas sensor and LOAD_OHMS. The XIAO's D0 pin has to be cut before the radio board is
+// plugged on, because that board has 10 kOhm from D0 to 3V3. See the README.
+constexpr uint8_t PIN_GAS = D0;
 constexpr uint8_t PIN_BUZZER = D6;  // signal pin of the buzzer board
 constexpr uint8_t PIN_BUTTON = D7;  // to GND
 constexpr const char* AIR_FILE = "/clean_air";

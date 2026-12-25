@@ -15,11 +15,14 @@ int32_t fakeLevel = 10;
 float fakeFile = 0;
 
 static float ohms = 60000;  // of the pretend sensor
+static float loadOhms = LOAD_OHMS, pullOhms = 10000;
+static bool uncut = false;  // the radio board's 10 kOhm from D0 to 3V3 is still connected
 static bool pressed = false, buzzing = false;
 void digitalWrite(uint8_t pin, uint8_t level) { if (pin == PIN_BUZZER) buzzing = level == BUZZER_ON; }
 int digitalRead(uint8_t) { return pressed ? LOW : HIGH; }
 int analogRead(uint8_t) {
-  const float mv = 3300.0f * LOAD_OHMS / (LOAD_OHMS + ohms);
+  const float upper = uncut ? 1 / (1 / ohms + 1 / pullOhms) : ohms;
+  const float mv = 3300.0f * loadOhms / (loadOhms + upper);
   return mv >= 3000 ? 4095 : static_cast<int>(mv / 3000 * 4096);
 }
 
@@ -221,6 +224,31 @@ int main() {
   CHECK(!watch.leak());
   ohms = 1e9; run(40000);
   CHECK(watch.fault() == gas::Fault::kNoSensor);
+
+  // The XIAO's D0 pin was not cut. Clean air must never be learnt, and it must be a fault, with any
+  // sensor or none, and with resistors 5 % off
+  uncut = true;
+  for (float pull : {9500.0f, 10500.0f}) for (float load : {9500.0f, 10500.0f}) for (float air : {15000.0f, 47000.0f, 60000.0f, 1e9f}) {
+    pullOhms = pull; loadOhms = load; ohms = air;
+    restart(0);
+    run(4 * kMinute);
+    CHECK(heard.back().fault == 1 && heard.back().gas == -1);
+    run(11 * kMinute);
+    press(10500); run(3000);
+    CHECK(fakeFile == 0 && !watch.learnt() && watch.fault() == gas::Fault::kTooLow);
+    forget(); run(10 * kMinute);
+    CHECK(starts == 10 && heard.back().fault == 1);
+    // Clean air was learnt with a cut pin, and then the boards were changed: an alarm or a fault
+    for (float learnt : {13500.0f, 20000.0f, 47000.0f, 200000.0f}) {
+      restart(learnt); run(14 * kMinute);
+      CHECK(watch.leak() || (watch.fault() == gas::Fault::kTooLow && heard.back().fault == 1 && heard.back().gas == -1));
+    }
+  }
+  pullOhms = 10000; loadOhms = LOAD_OHMS;
+  // An older program could learn it: 60 kOhm looked like 8.6. That value is thrown away at the start
+  fakeFile = 8571; watch = gas::Watch(); setup();
+  CHECK(!watch.learnt());
+  uncut = false;
 
   std::printf(failures ? "%d checks failed\n" : "Sketch: all checks passed\n", failures);
   return failures ? EXIT_FAILURE : EXIT_SUCCESS;

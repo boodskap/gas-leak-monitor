@@ -22,7 +22,10 @@ constexpr uint32_t kHush = 5 * kMinute;        // how long the button silences a
 constexpr float kSupplyMv = 3300;      // the sensor and its resistor hang between 3V3 and GND
 constexpr float kNoSensorMv = 15;      // a cold, broken or missing sensor lets almost nothing through
 constexpr float kFullMv = 2950;        // end of the converter's range: a great deal of gas, or a short
-constexpr float kLeastAirOhms = 5000, kMostAirOhms = 1000000;  // what clean air may give
+// What clean air may give. The radio board has 10 kOhm from D0 to 3V3, beside the sensor. If the
+// XIAO's D0 pin was not cut, the sensor seems to have 10 kOhm or less, whatever it does, and a leak
+// would hardly show. The lower limit is above that, with room for the tolerance of all the parts.
+constexpr float kLeastAirOhms = 13000, kMostAirOhms = 1000000;
 constexpr float kDullTimes = 3;        // this many times the clean-air resistance is a fault
 constexpr float kExplosivePpm = 14000; // lower explosive limit of butane, 1.4 %. Propane's is higher
 
@@ -40,7 +43,7 @@ inline float percentOfExplosive(float ohms, float airOhms) {
   return percent < 1 ? 0 : percent > 100 ? 100 : percent;
 }
 
-enum class Fault : uint8_t { kNone, kNotLearnt, kNoSensor, kDull };
+enum class Fault : uint8_t { kNone, kNotLearnt, kNoSensor, kDull, kTooLow };
 
 // True once a condition has lasted long enough.
 class Lasting {
@@ -85,7 +88,9 @@ class Watch {
 
     const bool gone = gone_(mv < kNoSensorMv, now, kFaultAfter);
     const bool dull = dull_(learnt() && ohms_ > kDullTimes * airOhms_, now, kDullAfter);
-    fault_ = gone ? Fault::kNoSensor : !learnt() ? Fault::kNotLearnt : dull ? Fault::kDull : Fault::kNone;
+    // Too low for clean air and yet no alarm: D0 was not cut, or the sensor has changed
+    const bool tooLow = tooLow_(!leak_ && ohms_ < kLeastAirOhms, now, kDullAfter);
+    fault_ = gone ? Fault::kNoSensor : tooLow ? Fault::kTooLow : !learnt() ? Fault::kNotLearnt : dull ? Fault::kDull : Fault::kNone;
   }
 
   bool warm() const { return warm_; }
@@ -94,7 +99,9 @@ class Watch {
   Fault fault() const { return fault_; }
   float percent() const { return percent_; }
   // Whether the level means anything: the sensor is warm, there, and knows clean air.
-  bool hasPercent() const { return warm_ && learnt() && fault_ != Fault::kNoSensor; }
+  bool hasPercent() const {
+    return warm_ && learnt() && fault_ != Fault::kNoSensor && fault_ != Fault::kTooLow;
+  }
   bool hushed() const { return hushed_; }
 
   void hush(uint32_t now) {
@@ -133,7 +140,7 @@ class Watch {
   float airOhms_ = 0, ohms_ = 0, percent_ = 0, hushedPercent_ = 0, lowest_ = 0, highest_ = 0;
   bool warm_ = false, leak_ = false, hushed_ = false;
   Fault fault_ = Fault::kNone;
-  Lasting high_, clean_, gone_, dull_;
+  Lasting high_, clean_, gone_, dull_, tooLow_;
 };
 
 // ---------- Sounds ----------
@@ -152,7 +159,8 @@ inline bool soundNow(const Condition& c, uint32_t tick) {
   if (c.leak) return tick % 100 == 0;                        // silenced, but gas is still there
   const uint32_t inMinute = tick % 600;
   if (c.batteryLow && (inMinute == 0 || inMinute == 3)) return true;
-  if ((c.fault == Fault::kNoSensor || c.fault == Fault::kDull) && inMinute == 300) return true;
+  const bool checkSensor = c.fault == Fault::kNoSensor || c.fault == Fault::kDull || c.fault == Fault::kTooLow;
+  if (checkSensor && inMinute == 300) return true;
   // It is normal for the first two days, so it only reminds
   return c.fault == Fault::kNotLearnt && tick % 6000 == 300;
 }

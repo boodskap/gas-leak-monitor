@@ -100,10 +100,23 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 | Fuse, GND | Step-up board VIN+, VIN− |
 | Step-up board VOUT+, VOUT− (5.0 V) | The sensor's two H pins, either way round |
 | Sensor, both A pins | 3V3 |
-| Sensor, both B pins | D0 |
-| 10 kΩ resistor and 100 nF capacitor, side by side | Between D0 and GND |
+| Sensor, both B pins | D0, **on the XIAO itself, after its pin was [cut](#first-cut-the-d0-pin)** |
+| 10 kΩ resistor and 100 nF capacitor, side by side | Between that D0 wire and GND |
 | Buzzer board VCC, GND, I/O | 3V3, GND, D6 |
 | Test button | D7 and GND |
+
+### First: cut the D0 pin
+
+**Without this cut the monitor cannot notice a leak.** The radio board has a 10 kΩ resistor of its own from D0 to 3V3. If the XIAO's D0 pin plugs into it, that resistor sits beside the gas sensor and hides most of what the sensor does. Do this **before you join the two boards**:
+
+1. Find D0: with the USB socket at the top, it is the first pin on the left. Cut that one pin flush with its black strip, so that it cannot enter the radio board. If the pin strip is not soldered yet, pull that pin out of it instead.
+2. Solder the wire for the sensor to D0 on the XIAO itself, and solder the battery leads to the BAT pads underneath.
+3. Join the boards. With no battery, no USB and nothing else on the D0 wire, measure between D0 and 3V3 with a meter. **It must not show about 10 kΩ.** If it does, the pin still touches: take the boards apart and cut it shorter.
+4. Only then connect the sensor, the 10 kΩ resistor and the capacitor to the D0 wire.
+
+The program refuses to learn clean air from a unit without the cut, and reports `sensor_fault`. That is a second net and does not replace the meter.
+
+### Why it is wired this way
 
 The two diodes pass on whichever voltage is higher. So the charger feeds the heater while it can, and the battery takes over at once when it can't. The 1 kΩ resistor drains an idle charger, so that a power cut is noticed quickly.
 
@@ -127,9 +140,11 @@ It beeps once when it starts. If it beeps all the time instead, your buzzer boar
 
 Do this on the table, **before** you connect the gas sensor. Two resistors take its place, so there is no gas and nothing hot. It tests the electronics, the program and the radio. It does **not** show that the sensor notices gas.
 
+Do not skip it: a unit that fails any step must not be used.
+
 1. Power the step-up board and turn its small screw until a meter shows 5.0 V between VOUT+ and VOUT−. It can take many turns. More than 5.1 V can damage the sensor.
 2. Put a 47 kΩ resistor between 3V3 and D0. It stands for clean air. Plug in the charger and wait 15 minutes. It chirps now and then, because it does not know clean air yet.
-3. Hold the button for 10 seconds until you hear two short beeps. Now it takes the 47 kΩ for clean air.
+3. Hold the button for 10 seconds until you hear two short beeps. Now it takes the 47 kΩ for clean air. **If you hear one long beep and it chirps every minute, stop:** the [D0 pin](#first-cut-the-d0-pin) is probably not cut.
 4. Put a 10 kΩ resistor beside the 47 kΩ one. After about five seconds the alarm sounds, and the receiver shows `gas_leak`.
 5. Press the button briefly. It is quiet, with a chirp every ten seconds. Take the 10 kΩ away, and the alarm is over after a minute.
 6. Take the 47 kΩ away too. After half a minute the receiver shows `sensor_fault`, and it chirps every minute.
@@ -147,7 +162,7 @@ Do this on the table, **before** you connect the gas sensor. Two resistors take 
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 4. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack through its own USB-C socket until its light shows that it is full.
 5. Solder wires to the gas sensor's pins and insulate each one. Lead them through the collar and out under the chamber's wall, and stand the sensor in the collar with its metal net up. If it is loose, put a turn of polyimide tape round its base. The lid's vents keep it from falling out.
-6. Stick in the step-up board, the buzzer under its slots, and the radio with its USB socket toward the cable slot. Keep the antenna flat along the outer wall, away from the battery and outside the sensor's chamber.
+6. Check once more that the [D0 pin is cut](#first-cut-the-d0-pin) and that the meter showed it. Stick in the step-up board, the buzzer under its slots, and the radio with its USB socket toward the cable slot. Keep the antenna flat along the outer wall, away from the battery and outside the sensor's chamber.
 7. Plug the cable into the XIAO, lay it into the slot, and put a cable tie round it just inside the wall, so that it cannot be pulled out. Fit the button into the lid and screw the lid on.
 8. Put the pack's two tabs into the slots, and press the other end down until it clicks.
 
@@ -157,7 +172,7 @@ A new sensor has to stay hot for **at least 48 hours** before its readings settl
 
 1. Leave it plugged in for that time, in the room where it will hang.
 2. Air the room well for half an hour. Make sure that there is no gas, no cooking, and nothing with alcohol about. If it learns in air that has gas in it, it will miss leaks later.
-3. Hold the button for 10 seconds. Two short beeps mean that it has learnt. One long beep means that the reading was not steady for the last ten minutes, or not believable: air again and try later.
+3. Hold the button for 10 seconds. Two short beeps mean that it has learnt. One long beep means that the reading was not steady for the last ten minutes, or not believable: air again and try later. If it also chirps every minute, check the [D0 pin](#first-cut-the-d0-pin). A sensor with less than 13 kΩ in clean air is refused too, because the program cannot tell it from a pin that was not cut. Use another sensor then.
 
 Teach it again every few months, and after you change the sensor.
 
@@ -180,7 +195,7 @@ It reports every ten minutes, at once when something changes, and every two minu
 | Name | Meaning |
 |---|---|
 | `gas_leak` | the alarm is on |
-| `sensor_fault` | the sensor is missing, cold, much weaker than before, or has not learnt clean air |
+| `sensor_fault` | the sensor is missing, cold, much weaker than before, or has not learnt clean air. Also when it reads too low for clean air for ten minutes without an alarm, as it does if the D0 pin was not cut |
 | `gas_lel_percent` | a rough, cautious estimate of the gas, as a share of the level that can explode. Left out while the sensor warms up, has a fault or has not learnt |
 | `mains_on` | whether the charger gives power |
 | `battery_mv`, `battery_low`, `charging` | its battery |
@@ -200,7 +215,7 @@ There is no setting that turns the sound off. Change these on the receiver's web
 |---|---|
 | Long tones, without end | Gas alarm. The same for two seconds after a press of the button is the test |
 | A chirp every 10 seconds | Gas alarm that you have silenced. It sounds again after five minutes, or if the reading doubles |
-| A chirp every minute | The sensor needs checking |
+| A chirp every minute | The sensor or its wiring needs checking, the D0 pin first in a new unit |
 | Two chirps every minute | The battery is low and there is no power |
 | Two long beeps | The power has gone, and the battery has taken over |
 | A chirp every ten minutes | It has not learnt clean air yet |
