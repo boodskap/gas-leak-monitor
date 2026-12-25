@@ -1,0 +1,17 @@
+partdown 3
+part "Gas sensor" {
+  use case = part("case.part")
+  bought
+  designation "MQ-6 LPG gas sensor, without a board"
+  mass 6 g
+  color "#c9a24b"
+  // rough: 18 mm across and 17 mm high without its pins, from a seller's page
+  sketch base_plan on xy { base = circle(d: case.sensor_d) }
+  base = extrude(base_plan, 6 mm)
+  sketch net_plan on base.top { net = circle(d: case.sensor_d - 1 mm) }
+  net = extrude(net_plan, 11 mm)
+  soft = chamfer(edges(net.top, net.sides), 1 mm)
+  sketch pins_plan on xy { pins = repeat(circle(d: 1 mm), at: [[-4.5 mm, -4 mm], [-4.5 mm, 0], [-4.5 mm, 4 mm], [4.5 mm, -4 mm], [4.5 mm, 0], [4.5 mm, 4 mm]]) }
+  pins = extrude(pins_plan, 6 mm, down: true)
+  frame foot = place(base.bottom, at: [0, 0])
+}
