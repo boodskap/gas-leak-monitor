@@ -1,0 +1,84 @@
+{
+ "model": "model.json",
+ "out": "images",
+ "hide": [
+  "plug"
+ ],
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "sensor": "steel",
+  "radio": "xiao_radio",
+  "boost": "board",
+  "buzzer": "pcb",
+  "charger": "pcb",
+  "cell": "lipo",
+  "button": "red",
+  "plug": "grey"
+ },
+ "exploded": {
+  "rows": [
+   "button",
+   "lid",
+   [
+    "sensor",
+    "boost",
+    "radio",
+    "buzzer"
+   ],
+   "pack",
+   [
+    "charger",
+    "cell"
+   ],
+   "cover",
+   "case"
+  ],
+  "labels": {
+   "button": [
+    "Test button",
+    "PBS-110, 7 mm thread"
+   ],
+   "lid": [
+    "Vented lid",
+    "printed"
+   ],
+   "sensor": [
+    "Gas sensor",
+    "MQ-6, bare, without a board"
+   ],
+   "boost": [
+    "Step-up board",
+    "MT3608, set to 5.0 V"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "active, 3.3 to 5 V"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, with its latch"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cell": [
+    "LiPo cell 103450",
+    "1800 mAh, protected"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ]
+  }
+ }
+}

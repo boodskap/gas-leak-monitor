@@ -1,0 +1,118 @@
+{
+ "model": "standing.json",
+ "out": "images",
+ "hide": [
+  "button"
+ ],
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "sensor": "steel",
+  "radio": "xiao_radio",
+  "boost": "board",
+  "buzzer": "pcb",
+  "charger": "pcb",
+  "cell": "lipo",
+  "button": "red",
+  "plug": "grey"
+ },
+ "cutaway": {
+  "cut": [
+   "lid"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -24.5,
+   "remove": "+"
+  },
+  "view": [
+   0.45,
+   -1,
+   0.32
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     165,
+     8,
+     292
+    ],
+    "at": [
+     0,
+     4.2,
+     -14
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "floor",
+    "box": [
+     165,
+     90,
+     8
+    ],
+    "at": [
+     0,
+     -45,
+     -156
+    ],
+    "look": "floor"
+   },
+   {
+    "name": "cable",
+    "cylinder": [
+     1.9,
+     38
+    ],
+    "axis": "z",
+    "at": [
+     24.4,
+     -19.6,
+     112
+    ],
+    "look": "dark"
+   }
+  ],
+  "labels": {
+   "sensor": [
+    "Gas sensor",
+    "heated, in its own chamber"
+   ],
+   "lid": [
+    "Vented lid",
+    "cut open here"
+   ],
+   "boost": [
+    "Step-up board",
+    "5 V for the sensor",
+    "r"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "reports the alarm"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "sounds by itself",
+    "l"
+   ],
+   "pack": [
+    "Battery pack",
+    "takes over in a power cut"
+   ],
+   "cable": [
+    "USB charger cable",
+    "normal power"
+   ],
+   "floor": [
+    "Floor",
+    "LPG gas collects low down"
+   ],
+   "case": [
+    "Case",
+    "15 to 30 cm above the floor"
+   ]
+  }
+ }
+}

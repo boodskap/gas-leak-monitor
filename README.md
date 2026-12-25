@@ -41,6 +41,14 @@ Behave as if the gas were real, also when you think that it is a false alarm. Th
 - **Shut off the gas.**
 - **Wake everybody.** Its beeper is small, and we have not measured how loud it is.
 
+## How it fits together
+
+![Cutaway of the gas leak monitor on a wall, low above the floor: the gas sensor in its vented chamber, the boards beside it, and the battery pack below](docs/images/cutaway.png)
+
+![Exploded view of the gas leak monitor with every larger part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The antenna, wires, diodes, fuse, resistors, capacitor, spring contacts and screws are not drawn.
+
 ## Parts and cost
 
 About **₹2,550** before delivery, if you have a spare phone charger and cable. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
