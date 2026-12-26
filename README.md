@@ -153,6 +153,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/gas_leak_monitor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **What stays outside the board:** the gas sensor, the test button, the battery pack, and the MT3608 step-up board, which stays a bought one. No buzzer board is needed.
 
 **What is different:** with this board, you do **not** cut the D0 pin, because the board does not join D0 to the radio board. Never plug the radio board straight onto the XIAO when you use it here: that brings the fault back. The board also has a transistor that keeps a battery with swapped wires away from the XIAO, and its own buzzer with a transistor to drive it.
