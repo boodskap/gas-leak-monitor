@@ -16,6 +16,10 @@ A box for low on the kitchen wall that beeps when its sensor reacts to cooking g
 
 The case is 85 × 111 × 24 mm, and 33 mm at the vents. A turning bar holds the battery pack in. The charger's cable, which leaves the top, is not drawn.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 ## If it sounds, or if you smell gas
 
 Behave as if the gas were real, also when you think that it is a false alarm. This is the advice that is commonly given in India:
@@ -142,9 +146,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#gas-leak-monitor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. Hand wiring stays the other way to build it.
 
