@@ -3,12 +3,16 @@
 A box for low on the kitchen wall that beeps when its sensor reacts to cooking gas (LPG), and reports it by radio. You can print and build it yourself, to learn from or to develop further. It runs from a USB phone charger, and a battery takes over in a power cut.
 
 > [!CAUTION]
-> **This is an uncertified proof of concept. It must not replace a certified gas alarm.** Nobody has tested it with gas, and nothing has been printed, wired or run on real boards yet. Do not rely on it to protect anybody.
+> **This is an uncertified proof of concept. It must not replace a certified gas alarm.** Nobody has tested it with gas. Do not rely on it to protect anybody.
 >
 > - **It is not explosion-proof.** Its sensor is heated, and it has a battery and a charger. In a dangerous mix of gas and air, the unit itself could be what ignites it.
 > - **Never test it with real gas**, and that includes a lighter or a stove knob. That belongs in a laboratory that is equipped for it. There is a [harmless check of the electronics](#checking-it-without-gas) below.
-> - Have someone qualified check the design and the wiring before you use it.
 > - **Do not use print files from before 25 December 2026, 23:30 India time.** Their battery pack or their wall screws were too weak, and the circuit board does not fit. The case of this version is 111 mm long, the older ones 101 mm. Print all five parts from this version, and do not mix them with older ones.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 | Closed | Battery pack tipped out |
 |---|---|
